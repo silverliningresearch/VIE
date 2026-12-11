@@ -103,16 +103,18 @@
     // Load data scripts based on configuration
     async function loadDataScripts() {
       // Build URLs with or without token
-      let flightListUrl, airportListUrl;
+      let flightListUrl, airportListUrl, keyUrl, googleMapsKey;
 
       if (requiresToken && userToken) {
         // Primary server with token
         flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js?token=${userToken}`;
         airportListUrl = `${dataSourceBase}/${prj}/airport_list.js?token=${userToken}`;
+        keyUrl = `${dataSourceBase}/BER_PS/key.txt?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js`;
         airportListUrl = `${dataSourceBase}/${prj}/airport_list.js`;
+        keyUrl = `${dataSourceBase}/BER_PS/key.txt`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -120,6 +122,9 @@
         console.log('Loading script:', flightListUrl);
         await fetchAndEval(flightListUrl);
         await fetchAndEval(airportListUrl);
+        const keyResponse = await fetch(keyUrl);
+        if (!keyResponse.ok) throw new Error(`HTTP ${keyResponse.status} for ${keyUrl}`);
+        googleMapsKey = (await keyResponse.text()).trim();
 
         console.log('Remote data scripts loaded successfully');
 
@@ -132,6 +137,7 @@
       try {
         await loadScript('scripts/flight_search.js');
         await loadScript('scripts/airport_search.js');
+        await loadScript(`https://maps.googleapis.com/maps/api/js?key=${googleMapsKey}&callback=initAutocomplete&libraries=places&v=weekly`);
         console.log('Logic scripts loaded successfully');
       } catch (error) {
         console.error('Error loading logic scripts:', error);
@@ -218,10 +224,6 @@
     />
 
     <div id="map">
-      <script
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDyvj3Xxekjs1ZGpv5mtwkblHhmjdPd2SA&callback=initAutocomplete&libraries=places&v=weekly"
-        defer>
-      </script>
     </div>
 
     <script>
