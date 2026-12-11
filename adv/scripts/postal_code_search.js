@@ -2,14 +2,13 @@ var postalCodeList;
 /************************************/
 
 function load_postal_codes_list(question) {
-  var country = "unknown";
+  var country;
 
   postalCodeList = [];
 
   switch (question) {
-    case "F7_4":
-      country = api.fn.answers().F7_4_2_text;   
-      if (country.includes("Germany")) {
+    case "F7_4":    
+      if (api.fn.answers().F7_4_2_text.includes("Germany")) {
         postalCodeList = JSON.parse(postalCodeGermany); 
       }
       else
@@ -18,9 +17,7 @@ function load_postal_codes_list(question) {
       }
       break;
     case "F13_1":
-      country = api.fn.answers().F7_4_2_text;   
-
-      if (country.includes("Germany")) {
+      if (api.fn.answers().F13_1_text.includes("Germany")) {
         postalCodeList = JSON.parse(postalCodeGermany); 
       }
       else
@@ -69,7 +66,7 @@ function show_postal_code_search_box(question) {
 
   aui_show_external_search_box(question, defaultValue);
   
-  // $('.external-search-box').show(); 
+  $('.external-search-box').show(); 
 }
 
 function hide_postal_code_search_box() {
