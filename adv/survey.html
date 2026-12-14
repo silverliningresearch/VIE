@@ -109,12 +109,12 @@
         // Primary server with token
         flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js?token=${userToken}`;
         airportListUrl = `${dataSourceBase}/${prj}/airport_list.js?token=${userToken}`;
-        keyUrl = `${dataSourceBase}/BER_PS/key.txt?token=${userToken}`;
+        keyUrl = `${dataSourceBase}/${prj}/key.txt?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js`;
         airportListUrl = `${dataSourceBase}/${prj}/airport_list.js`;
-        keyUrl = `${dataSourceBase}/BER_PS/key.txt`;
+        keyUrl = `${dataSourceBase}/${prj}/key.txt`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
