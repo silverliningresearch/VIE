@@ -3,9 +3,21 @@ var airportsList;
 
 function load_airports_list() {
   airportsList = JSON.parse(airport_list);
+  var language = api.fn.getCurrentLanguage();
+
+  console.log("language done", language);
 
   for (i = 0; i < airportsList.length; i++) {
-    airportsList[i].Show = airportsList[i].AirportName + ", " +  airportsList[i].CountryName + " (" + airportsList[i].AirportCode +")" ;
+    
+    // console.log("airportsList: ", airportsList[i].DestName[i]);
+
+    if (language == "de") {
+      airportsList[i].Show = airportsList[i].DestNameDE;
+    }
+    else {
+      airportsList[i].Show = airportsList[i].DestName;
+    }
+    
   }
 
   aui_init_search_list(airportsList);
