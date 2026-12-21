@@ -132,13 +132,13 @@
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics.js?token=${userToken}`;
         quotaDataUrl = `${dataSourceBase}/${prj}/quota_data.js?token=${userToken}`;
         invalidCasesUrl = `${dataSourceBase}/${prj}/invalid_cases.js?token=${userToken}`;
-        flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js?token=${userToken}`;
+        flightListUrl = `${dataSourceBase}/VIE_ASQD/VIE_departures_flight_list.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics.js`;
         quotaDataUrl = `${dataSourceBase}/${prj}/quota_data.js`;
         invalidCasesUrl = `${dataSourceBase}/${prj}/invalid_cases.js`;
-        flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js`;
+        flightListUrl = `${dataSourceBase}/VIE_ASQD/VIE_departures_flight_list.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction

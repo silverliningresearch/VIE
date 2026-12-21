@@ -107,12 +107,12 @@
 
       if (requiresToken && userToken) {
         // Primary server with token
-        flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js?token=${userToken}`;
+        flightListUrl = `${dataSourceBase}/VIE_ASQD/VIE_departures_flight_list.js?token=${userToken}`;
         airportListUrl = `${dataSourceBase}/${prj}/airport_list.js?token=${userToken}`;
         keyUrl = `${dataSourceBase}/${prj}/key.txt?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
-        flightListUrl = `${dataSourceBase}/VIE_ASQ/VIE_departures_flight_list.js`;
+        flightListUrl = `${dataSourceBase}/VIE_ASQD/VIE_departures_flight_list.js`;
         airportListUrl = `${dataSourceBase}/${prj}/airport_list.js`;
         keyUrl = `${dataSourceBase}/${prj}/key.txt`;
       }
