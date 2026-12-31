@@ -230,6 +230,13 @@
           const listSearchHandler = () => {
             console.log("Current Page Index: ", api.fn.getCurrentPageIndex() );
             
+            if ( api.fn.getCurrentPageIndex()==0) {
+              const queryString = window.location.search;
+              const urlParams = new URLSearchParams(queryString);
+              const tmptoken = urlParams.get('token');
+              api.fn.answers({user_token: tmptoken});
+            }
+
             switch (api.fn.getCurrentPageIndex()) {
               case 3:
                 show_flight_search_box("F2"); //flight Number
